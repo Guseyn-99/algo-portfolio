@@ -26,6 +26,7 @@
 
 Разделы: [Домашние задания](homework/README.md) · [Практические работы](practice/README.md) · [Исследования](research/README.md).
 
+
 ## Дополнительные работы
 
 | Работа | Материалы |
@@ -33,6 +34,23 @@
 | Одна задача — восемь решений | [8 задач, код, замеры и отчёты](practical_eight_solutions/README.md) |
 | Практикум собеседований | [Отчёты](praktikum_sobes/) |
 | Практикум Python | [Отчёты](praktikum_python_sobes/) |
+| Практикум 5.7 — выбор алгоритма под ограничения | [Отчёт](praktikum_5_7/report.md) |
+
+
+### Практикум 5.7 — выбор алгоритма под ограничения
+
+- [Отчёт по задачам А и Б](praktikum_5_7/report.md)
+- [Экспериментальные замеры](praktikum_5_7/zamer.py)
+- [Автоматические тесты](praktikum_5_7/test_variantov.py)
+
+### Практикум — разбор Python-собеседований
+
+| Вариант | Тема | Отчёт |
+|---|---|---|
+| А | Проверка скобок | [Отчёт](praktikum_python_sobes/otchet_A_skobki_python.md) |
+| Б | Фильтрация объявлений | [Отчёт](praktikum_python_sobes/otchet_B_filtry_python.md) |
+| В | LRU-кэш и связный список | [Отчёт](praktikum_python_sobes/otchet_V_lru_spisok.md) |
+
 
 ## Запуск
 
