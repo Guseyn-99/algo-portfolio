@@ -1,82 +1,49 @@
-# algo-portfolio · ОП.04 «Основы алгоритмизации и программирования»
+# ОП.04 · Основы алгоритмизации и программирования
 
-Ваш репозиторий на всю дисциплину: решения задач, тесты к ним и заметки о том,
-сколько решение стоит по времени и памяти. К концу курса это и есть портфолио,
-которое можно показать на собеседовании.
+Учебное портфолио: решения алгоритмических задач, тестирование, измерения времени и памяти, анализ сложности.
 
-## Сделать репозиторий своим
+| | |
+|---|---|
+| Автор | Гасанов Гусейн |
+| Группа | 11/2-РПО-25/1 |
+| Учебный год | 2026/2027 |
+| Язык | Python 3.12 |
 
-Нажмите **Use this template → Create a new repository**, назовите
-`algo-portfolio` и выберите видимость. У вас появится собственный репозиторий
-с чистой историей, он остаётся у вас и после дисциплины. Форк для этого не
-подходит: он остаётся привязан к исходному репозиторию.
+## Работы курса
 
-## Установка
-
-Нужны **Python 3.12** и **git**. На Windows при установке Python отметьте
-галочку *Add Python to PATH*.
-
-```bash
-git clone <адрес вашего репозитория> algo-portfolio
-cd algo-portfolio
-```
-
-Дальше команды различаются:
-
-| Шаг | macOS / Linux | Windows (PowerShell) |
+| № | Тема | Материалы |
 |---|---|---|
-| создать окружение | `python3 -m venv .venv` | `py -m venv .venv` |
-| активировать | `source .venv/bin/activate` | `.venv\Scripts\Activate.ps1` |
-| поставить pytest | `pip install -r requirements.txt` | то же |
-| проверить | `pytest --version` | то же |
+| 01 | Алгоритмы вокруг нас | [Отчёт](homework/01-algorithms-around-us/homework_01.md) |
+| 02 | Сложность и O-нотация | [Работа](homework/02-complexity/README.md) · [Ответы](homework/02-complexity/answers.py) · [Ограничения](homework/02-complexity/limits.md) · [Приёмка](homework/02-complexity/acceptance.md) |
+| 03 | Замеры времени и памяти | [Отчёт](homework/03-measurements/homework_03.md) |
+| 04 | Два указателя | [Условие](practice/04-two-pointers/README.md) · [Код](practice/04-two-pointers/solution_04.py) · [Отчёт](practice/04-two-pointers/homework_04.md) |
+| 05 | Скользящее окно | [Условие](practice/05-fixed-sliding-window/README.md) · [Код](practice/05-fixed-sliding-window/solution_05.py) · [Отчёт](practice/05-fixed-sliding-window/homework_05.md) |
+| 06 | Алгоритмическое собеседование | [Отчёт](research/06-interview-analysis/homework_06.md) |
+| 07 | Алгоритмы в системах | [Код](research/07-algorithms-in-systems/git_hash_07.py) · [Отчёт](research/07-algorithms-in-systems/homework_07.md) |
+| 08 | Сложность по замерам | [Замеры](research/08-complexity-measurements/measure_08.py) · [Графики](research/08-complexity-measurements/plot_08.py) · [Отчёт](research/08-complexity-measurements/homework_08.md) |
+| 09 | Шесть решений | [Контрпримеры](homework/09-six-solutions/counterexamples_09.py) · [Отчёт](homework/09-six-solutions/homework_09.md) |
+| 10 | Трассировка на бумаге | [Отчёт](homework/10-paper-tracing/homework_10.md) |
 
-Последняя команда должна напечатать версию pytest — значит всё готово.
-Активировать окружение нужно перед каждой работой: в начале строки
-появится `(.venv)`.
+Разделы: [Домашние задания](homework/README.md) · [Практические работы](practice/README.md) · [Исследования](research/README.md).
 
-*Если PowerShell не даёт запустить `Activate.ps1`, один раз выполните
-`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. В cmd активация —
-`.venv\Scripts\activate.bat`.*
+## Дополнительные работы
 
-## Структура
+| Работа | Материалы |
+|---|---|
+| Одна задача — восемь решений | [8 задач, код, замеры и отчёты](practical_eight_solutions/README.md) |
+| Практикум собеседований | [Отчёты](praktikum_sobes/) |
+| Практикум Python | [Отчёты](praktikum_python_sobes/) |
 
-```
-lesson_01/      занятие 1: алгоритмы вокруг нас, инвариант
-lesson_02/      занятие 3: сложность и O-нотация — три бланка домашнего задания
-```
+## Запуск
 
-На каждое занятие с домашней работой — своя папка; занятие 2 идёт без неё,
-поэтому нумерация папок и нумерация занятий расходятся. Задачу и заготовку
-решения я выдаю на паре, вы кладёте их в ту же папку, рядом с бланками.
-Папку для следующего занятия делаете копией предыдущей:
-`cp -r lesson_02 lesson_03` (на Windows — `Copy-Item -Recurse lesson_02 lesson_03`).
+Из корня репозитория (PowerShell, Python 3.12 через uv):
 
-Что сдавать и что проверяется — в `README.md` внутри папки занятия. Там же
-чек-лист, который проходят перед Pull Request.
-
-## Как сдавать
-
-```bash
-git switch -c hw-02          # ветка на задание, номер по папке
-pytest lesson_02             # тесты своей папки
-git add lesson_02
-git commit -m "hw-02: разметка сложности, ограничения, приёмка"
-git push -u origin hw-02
+```powershell
+uv run --python 3.12 --no-project --with-requirements requirements.txt python -m pytest practice/04-two-pointers -q
 ```
 
-Дальше на GitHub открываете **Pull Request** в свою `main` и коротко пишете:
-что за задача, какой подход выбрали, сколько он стоит по времени и памяти,
-какие тесты добавили. Срок — до начала следующего занятия.
+Для другой работы укажите её директорию. Команды замеров и необходимые файлы описаны в README соответствующего задания.
 
-Всё то же самое можно делать мышкой в VS Code, без терминала. Разбор
-со скриншотами: [коротко](docs/git/README.md) — основные операции
-с размеченными кадрами, [подробно](docs/git/FULL.md) — каждый шаг,
-включая типичные ошибки.
+## Материалы курса
 
-## Правила
-
-- На тренировке ИИ можно **после собственной попытки**: review, дополнительные
-  тесты, оформление готовых мыслей в `.md`. Ответ проверяете запуском.
-- На диагностике, mock-интервью, контестах и экзамене ИИ, поиск и
-  автодополнение закрыты.
-- Тесты должны запускаться у другого человека после `git clone`.
+[Лекции](lectures/README.md) · [Материалы](materials/README.md) · [Тесты и контрольные](exams/README.md) · [Как сдавать](docs/SUBMIT.md) · [Обновление материалов](docs/UPDATES.md)
